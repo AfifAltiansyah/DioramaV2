@@ -42,11 +42,11 @@ function initHero() {
   // Parallax
   gsap.to('.hero-gradient', {
     yPercent: 20, ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 },
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.45 },
   })
   gsap.to('.hero-content', {
     yPercent: 15, ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 },
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.45 },
   })
 }
 
@@ -106,7 +106,7 @@ function initServicesShowcase() {
       gsap.to(column, {
         y: index === 1 ? -94 : 94,
         ease: 'none',
-        scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1.1 },
+        scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.55 },
       })
     })
   }

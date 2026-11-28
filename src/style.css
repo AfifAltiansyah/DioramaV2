@@ -37,8 +37,6 @@ html {
   scroll-behavior: smooth;
   overflow-x: hidden;
 }
-html.gsap-wheel-smooth { scroll-behavior: auto; }
-
 body {
   font-family: var(--font-body);
   background: var(--warm-white);
