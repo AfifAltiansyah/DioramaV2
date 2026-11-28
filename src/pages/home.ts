@@ -1,5 +1,4 @@
 import { gsap } from 'gsap'
-import '../style.css'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 import {
