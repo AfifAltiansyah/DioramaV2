@@ -23,6 +23,7 @@ async function boot() {
   initHero()
   initReelCounter()
   initAboutSection()
+  initServicesShowcase()
   initTestimonials()
   ScrollTrigger.refresh()
 }
@@ -72,13 +73,41 @@ function initAboutSection() {
     .from('.about-content .section-title', { y: 40, autoAlpha: 0, duration: 0.8 }, 0.3)
     .from('.about-text', { y: 24, autoAlpha: 0, stagger: 0.1, duration: 0.6 }, 0.5)
 
-  gsap.from('.service-card', {
-    y: 50, autoAlpha: 0, stagger: 0.12, duration: 0.7,
-    scrollTrigger: { trigger: '.services-grid', start: 'top 80%', once: true },
-  })
   gsap.from('.portfolio-item', {
     y: 60, autoAlpha: 0, stagger: 0.1, duration: 0.8,
     scrollTrigger: { trigger: '.portfolio-grid', start: 'top 80%', once: true },
+  })
+}
+
+function initServicesShowcase() {
+  const section = document.querySelector<HTMLElement>('.services')
+  if (!section || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  gsap.from('.services-copy > *', {
+    y: 28,
+    autoAlpha: 0,
+    stagger: 0.11,
+    duration: 0.85,
+    ease: 'power3.out',
+    scrollTrigger: { trigger: section, start: 'top 72%', once: true },
+  })
+
+  gsap.from('.services-photo', {
+    y: 34,
+    autoAlpha: 0,
+    scale: 0.96,
+    stagger: { each: 0.065, from: 'random' },
+    duration: 0.9,
+    ease: 'power3.out',
+    scrollTrigger: { trigger: section, start: 'top 68%', once: true },
+  })
+
+  gsap.utils.toArray<HTMLElement>('.services-mosaic-column').forEach((column, index) => {
+    gsap.to(column, {
+      y: index === 1 ? -94 : 94,
+      ease: 'none',
+      scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1.1 },
+    })
   })
 }
 
