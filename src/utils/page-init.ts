@@ -271,24 +271,35 @@ export function initScrollContinuity(): void {
   })
 }
 
-// ── Generic scroll reveals ───────────────────────────────────
+// ── Scroll storytelling ──────────────────────────────────────
+// Keep marked story beats tied to the visitor's scroll position so they
+// progress naturally in both directions instead of playing as one-off reveals.
 export function initScrollReveals(): void {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-  gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+  gsap.utils.toArray<HTMLElement>('[data-reveal]:not(.section-header)').forEach((el) => {
     const dir = el.dataset.reveal || 'up'
-    const from: gsap.TweenVars = { autoAlpha: 0, duration: 0.9, ease: 'power3.out' }
-    if (dir === 'up') from.y = 44
-    if (dir === 'left') from.x = -50
-    if (dir === 'right') from.x = 50
-    if (dir === 'scale') { from.scale = 0.92 }
-    gsap.from(el, { ...from, scrollTrigger: { trigger: el, start: 'top 85%', once: true } })
+    const from: gsap.TweenVars = { autoAlpha: 0.35 }
+    if (dir === 'up') from.y = 34
+    if (dir === 'left') from.x = -38
+    if (dir === 'right') from.x = 38
+    if (dir === 'scale') from.scale = 0.96
+    gsap.fromTo(el, from, {
+      x: 0,
+      y: 0,
+      scale: 1,
+      autoAlpha: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top 88%', end: 'top 55%', scrub: true },
+    })
   })
 
   gsap.utils.toArray<HTMLElement>('[data-stagger]').forEach((parent) => {
-    gsap.from(Array.from(parent.children), {
-      y: 32, scale: 0.97, autoAlpha: 0, stagger: 0.12, duration: 0.82, ease: 'power3.out',
-      scrollTrigger: { trigger: parent, start: 'top 80%', once: true },
+    gsap.fromTo(Array.from(parent.children), {
+      y: 24, scale: 0.98, autoAlpha: 0.4,
+    }, {
+      y: 0, scale: 1, autoAlpha: 1, stagger: 0.08, duration: 1, ease: 'none',
+      scrollTrigger: { trigger: parent, start: 'top 88%', end: 'top 50%', scrub: true },
     })
   })
 }

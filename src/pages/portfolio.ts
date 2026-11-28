@@ -1,7 +1,7 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
-import { initNav, initCursor, initCounters, initMagnetic, initPageTransitions, initScrollContinuity } from '../utils/page-init'
+import { initNav, initCursor, initCounters, initMagnetic, initPageTransitions, initScrollContinuity, initScrollReveals } from '../utils/page-init'
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
 
@@ -9,6 +9,7 @@ function boot() {
   initCursor()
   initNav()
   initScrollContinuity()
+  initScrollReveals()
   initCounters()
   initMagnetic()
   initPageTransitions()

@@ -31,13 +31,6 @@ function initPageHero() {
 }
 
 function initTimeline() {
-  document.querySelectorAll<HTMLElement>('.timeline-item').forEach((item, i) => {
-    const isLeft = i % 2 === 0
-    gsap.from(item, {
-      x: isLeft ? -50 : 50, autoAlpha: 0, duration: 0.8,
-      scrollTrigger: { trigger: item, start: 'top 80%', once: true },
-    })
-  })
   gsap.from('.timeline-dot', {
     scale: 0, autoAlpha: 0, stagger: 0.15, duration: 0.5, ease: 'back.out(2)',
     scrollTrigger: { trigger: '.timeline', start: 'top 80%', once: true },
@@ -45,10 +38,6 @@ function initTimeline() {
 }
 
 function initTeam() {
-  gsap.from('.team-card', {
-    y: 50, autoAlpha: 0, stagger: 0.12, duration: 0.7,
-    scrollTrigger: { trigger: '.team-grid', start: 'top 80%', once: true },
-  })
   document.querySelectorAll<HTMLElement>('.team-card').forEach((card) => {
     card.addEventListener('mouseenter', () => {
       gsap.to(card, { y: -6, duration: 0.3, ease: 'power2.out' })
