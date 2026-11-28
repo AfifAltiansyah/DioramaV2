@@ -2679,20 +2679,18 @@ html[data-theme="light"] .contact-page textarea::placeholder { color: rgba(21,35
 
 /* On scroll, the full-width header settles into a centered floating panel. */
 .nav {
-  left: 0;
-  right: 0;
+  left: 50%;
+  right: auto;
   width: 100%;
   height: var(--nav-h);
   border: 1px solid transparent;
   border-radius: 0;
-  transform: translateX(0);
+  transform: translateX(-50%);
   transition:
-    top .48s cubic-bezier(.22,.8,.24,1),
-    left .48s cubic-bezier(.22,.8,.24,1),
-    width .48s cubic-bezier(.22,.8,.24,1),
-    height .48s cubic-bezier(.22,.8,.24,1),
-    transform .48s cubic-bezier(.22,.8,.24,1),
-    border-radius .48s cubic-bezier(.22,.8,.24,1),
+    top .72s cubic-bezier(.65,0,.35,1),
+    width .72s cubic-bezier(.65,0,.35,1),
+    height .72s cubic-bezier(.65,0,.35,1),
+    border-radius .72s cubic-bezier(.65,0,.35,1),
     background .35s ease,
     border-color .35s ease,
     box-shadow .35s ease;
@@ -2709,7 +2707,7 @@ html[data-theme="light"] .contact-page textarea::placeholder { color: rgba(21,35
   background: rgba(5,6,7,.82);
   box-shadow: 0 18px 64px rgba(0,0,0,.42);
 }
-.nav-inner { width: min(calc(100% - 3.5rem), 1600px); transition: width .48s cubic-bezier(.22,.8,.24,1), padding .48s cubic-bezier(.22,.8,.24,1); }
+.nav-inner { width: min(calc(100% - 3.5rem), 1600px); transition: width .72s cubic-bezier(.65,0,.35,1), padding .72s cubic-bezier(.65,0,.35,1); }
 .nav.scrolled .nav-inner { width: 100%; padding-inline: clamp(18px,2.2vw,34px); }
 html[data-theme="light"] .nav.scrolled {
   background: rgba(238,243,246,.88);
