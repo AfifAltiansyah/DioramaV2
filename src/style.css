@@ -2729,6 +2729,28 @@ html[data-theme="light"] .nav.scrolled {
   .nav, .nav-inner { transition: none; }
 }
 
+/* Native cross-page transitions keep recurring visual anchors in one scene. */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: site-header; }
+.hero, .page-hero { view-transition-name: lead-scene; }
+.portfolio-grid > .portfolio-item:first-child .portfolio-thumb { view-transition-name: featured-film; }
+.footer-watermark { view-transition-name: footer-mark; }
+::view-transition-group(site-header),
+::view-transition-group(lead-scene),
+::view-transition-group(featured-film),
+::view-transition-group(footer-mark) {
+  animation-duration: .86s;
+  animation-timing-function: cubic-bezier(.22,.8,.24,1);
+}
+::view-transition-old(root) { animation: page-scene-out .32s ease both; }
+::view-transition-new(root) { animation: page-scene-in .56s cubic-bezier(.22,.8,.24,1) both; }
+@keyframes page-scene-out { to { opacity: 0; filter: blur(5px); } }
+@keyframes page-scene-in { from { opacity: 0; filter: blur(5px); } to { opacity: 1; filter: blur(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .01ms !important; }
+}
+
 /* Services become a full-bleed film still wall with copy anchored to the left. */
 .services {
   min-height: min(100svh, 1020px);

@@ -72,8 +72,10 @@ export function initNav(): void {
     })
   }
 
-  // Nav in
-  gsap.from('.nav-logo', { x: -30, autoAlpha: 0, duration: 0.6, delay: 0.1 })
+  // The home loader's logo lands in the same place. Keep it still on arrival.
+  const logo = nav.querySelector<HTMLElement>('.nav-logo')
+  if (logo?.dataset.loaderMatched === 'true') delete logo.dataset.loaderMatched
+  else gsap.from('.nav-logo', { x: -30, autoAlpha: 0, duration: 0.6, delay: 0.1 })
   gsap.from('.nav-link', { y: -10, autoAlpha: 0, stagger: 0.08, duration: 0.5, delay: 0.2 })
 }
 
@@ -112,6 +114,14 @@ export function pageIn(): void {
 
 // ── Page transition out on link click ────────────────────────
 export function initPageTransitions(): void {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const supportsCrossDocumentTransitions =
+    'startViewTransition' in document && CSS.supports('view-transition-name: root')
+
+  // Let the browser morph matching elements across full-page navigations.
+  // Older browsers continue to use the animated film-frame curtain below.
+  if (prefersReducedMotion || supportsCrossDocumentTransitions) return
+
   const transitionKey = 'diorama-page-transition'
   let curtain = document.querySelector<HTMLElement>('.page-transition')
   if (!curtain) {
@@ -234,6 +244,8 @@ export function initScrollContinuity(): void {
 
 // ── Generic scroll reveals ───────────────────────────────────
 export function initScrollReveals(): void {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
   gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
     const dir = el.dataset.reveal || 'up'
     const from: gsap.TweenVars = { autoAlpha: 0, duration: 0.9, ease: 'power3.out' }
@@ -246,7 +258,7 @@ export function initScrollReveals(): void {
 
   gsap.utils.toArray<HTMLElement>('[data-stagger]').forEach((parent) => {
     gsap.from(Array.from(parent.children), {
-      y: 40, autoAlpha: 0, stagger: 0.1, duration: 0.7,
+      y: 32, scale: 0.97, autoAlpha: 0, stagger: 0.12, duration: 0.82, ease: 'power3.out',
       scrollTrigger: { trigger: parent, start: 'top 80%', once: true },
     })
   })
