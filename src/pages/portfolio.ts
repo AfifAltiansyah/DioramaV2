@@ -63,17 +63,17 @@ function initPortfolioGrid() {
 
   // Hover parallax effect on portfolio items
   document.querySelectorAll<HTMLElement>('.portfolio-thumb').forEach((thumb) => {
-    const placeholder = thumb.querySelector<HTMLElement>('.portfolio-placeholder')
+    const image = thumb.querySelector<HTMLElement>('.portfolio-image')
     thumb.addEventListener('mousemove', (e) => {
       const rect = thumb.getBoundingClientRect()
       const x = (e.clientX - rect.left - rect.width / 2) / rect.width
       const y = (e.clientY - rect.top - rect.height / 2) / rect.height
-      if (placeholder) {
-        gsap.to(placeholder, { x: x * 12, y: y * 12, duration: 0.6, ease: 'power2.out' })
+      if (image) {
+        gsap.to(image, { x: x * 14, y: y * 14, duration: 0.6, ease: 'power2.out' })
       }
     })
     thumb.addEventListener('mouseleave', () => {
-      if (placeholder) gsap.to(placeholder, { x: 0, y: 0, duration: 0.6 })
+      if (image) gsap.to(image, { x: 0, y: 0, duration: 0.6 })
     })
   })
 }

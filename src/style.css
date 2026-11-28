@@ -2194,6 +2194,32 @@ body { background-image: radial-gradient(ellipse at 50% 0%,rgba(18,61,93,.11),tr
 .portfolio-placeholder::before {
   transform: translate3d(0,var(--scroll-depth,0%),0) scale(1.02);
 }
+.portfolio-placeholder { position: relative; }
+.portfolio-image {
+  position: absolute;
+  inset: -13% 0 auto;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 126%;
+  object-fit: cover;
+  transform: translate3d(0,0,0);
+  filter: saturate(.82) contrast(1.06);
+  will-change: transform;
+  transition: filter .6s ease, scale .8s cubic-bezier(.2,.7,.2,1);
+}
+.portfolio-placeholder span {
+  z-index: 1;
+  text-shadow: 0 1px 12px rgba(0,0,0,.6);
+}
+.portfolio-thumb:hover .portfolio-image { filter: saturate(1) contrast(1.04); scale: 1.035; }
+.portfolio-note {
+  margin: -1.35rem 0 1.35rem;
+  color: rgba(196,218,232,.52);
+  font-size: .62rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
 .story-img, .about-img-placeholder, .service-row-placeholder, .team-photo {
   background-position: 50% var(--scroll-depth,50%);
   background-size: 112% 112%;

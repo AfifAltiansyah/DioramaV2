@@ -139,9 +139,21 @@ export function initScrollContinuity(): void {
     })
   })
 
-  // Artwork gets a restrained depth shift instead of a one-time entrance only.
+  // Real portfolio photography travels through its clipped frame as visitors
+  // scroll, making the parallax visible without moving the card or its caption.
+  gsap.utils.toArray<HTMLElement>('.portfolio-image').forEach((image) => {
+    const frame = image.closest('.portfolio-thumb') || image
+    gsap.fromTo(image, { yPercent: -13, scale: 1.08 }, {
+      yPercent: 13,
+      scale: 1.08,
+      ease: 'none',
+      scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+    })
+  })
+
+  // Keep existing atmospheric artwork responsive on pages without photo cards.
   gsap.utils.toArray<HTMLElement>(
-    '.portfolio-placeholder, .story-img, .about-img-placeholder, .service-row-placeholder, .team-photo',
+    '.story-img, .about-img-placeholder, .service-row-placeholder, .team-photo',
   ).forEach((art) => {
     const scene = art.closest('section') || art
     gsap.fromTo(art, { '--scroll-depth': '-5%' }, {
