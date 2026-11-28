@@ -78,6 +78,7 @@ export function initNav(): void {
 
 // ── Cursor ───────────────────────────────────────────────────
 export function initCursor(): void {
+  if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const cursor = document.getElementById('cursor')
   const trail = document.getElementById('cursorTrail')
   if (!cursor || !trail) return
@@ -195,6 +196,7 @@ export function initPageTransitions(): void {
 // ── Scroll continuity: one shared, scroll-linked motion language ──
 export function initScrollContinuity(): void {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const finePointer = window.matchMedia('(pointer: fine)').matches
 
   const progress = document.createElement('div')
   progress.className = 'scroll-progress'
@@ -215,22 +217,28 @@ export function initScrollContinuity(): void {
 
   // Keep ambient light and page artwork moving at different rates as each
   // scene enters and leaves the viewport. This stays tied to native scrolling.
-  gsap.utils.toArray<HTMLElement>(
-    '.page-hero-gradient, .services-bg, .mission-bg, .team-bg, .awards-bg, .process-bg, .faq-bg, .cta-strip-bg',
-  ).forEach((layer) => {
-    const scene = layer.closest('section') || layer.parentElement
-    if (!scene) return
+  if (finePointer) {
+    gsap.utils.toArray<HTMLElement>(
+      '.page-hero-gradient, .services-bg, .mission-bg, .team-bg, .awards-bg, .process-bg, .faq-bg, .cta-strip-bg',
+    ).forEach((layer) => {
+      const scene = layer.closest('section') || layer.parentElement
+      if (!scene) return
 
-    gsap.fromTo(layer, { yPercent: -9 }, {
-      yPercent: 9,
-      ease: 'none',
-      scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+      gsap.fromTo(layer, { yPercent: -9 }, {
+        yPercent: 9,
+        ease: 'none',
+        scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+      })
     })
-  })
+  }
 
   // Real portfolio photography travels through its clipped frame as visitors
   // scroll, making the parallax visible without moving the card or its caption.
-  gsap.utils.toArray<HTMLElement>('.portfolio-image, .showcase-image').forEach((image) => {
+  const parallaxImages = [
+    ...gsap.utils.toArray<HTMLElement>('.showcase-image'),
+    ...gsap.utils.toArray<HTMLElement>('.portfolio-image').slice(0, 6),
+  ]
+  if (finePointer) parallaxImages.forEach((image) => {
     const frame = image.closest('.portfolio-thumb, .showcase-frame') || image
     gsap.fromTo(image, { yPercent: -13, scale: 1.08 }, {
       yPercent: 13,
@@ -241,19 +249,21 @@ export function initScrollContinuity(): void {
   })
 
   // Keep existing atmospheric artwork responsive on pages without photo cards.
-  gsap.utils.toArray<HTMLElement>(
-    '.story-img, .about-img-placeholder, .service-row-placeholder, .team-photo',
-  ).forEach((art) => {
-    const scene = art.closest('section') || art
-    gsap.fromTo(art, { '--scroll-depth': '-5%' }, {
-      '--scroll-depth': '5%',
-      ease: 'none',
-      scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: 0.7 },
+  if (finePointer) {
+    gsap.utils.toArray<HTMLElement>(
+      '.story-img, .about-img-placeholder, .service-row-placeholder, .team-photo',
+    ).forEach((art) => {
+      const scene = art.closest('section') || art
+      gsap.fromTo(art, { '--scroll-depth': '-5%' }, {
+        '--scroll-depth': '5%',
+        ease: 'none',
+        scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: 0.7 },
+      })
     })
-  })
+  }
 
   // Section headings reverse naturally when visitors scroll back up.
-  gsap.utils.toArray<HTMLElement>('.section-header').forEach((heading) => {
+  if (finePointer) gsap.utils.toArray<HTMLElement>('.section-header').forEach((heading) => {
     gsap.fromTo(heading, { y: 24, autoAlpha: 0.72 }, {
       y: 0,
       autoAlpha: 1,
@@ -305,15 +315,20 @@ export function initCounters(): void {
 
 // ── Magnetic buttons ─────────────────────────────────────────
 export function initMagnetic(): void {
+  if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   document.querySelectorAll<HTMLElement>('.btn-gold, .btn-outline').forEach((btn) => {
+    const xTo = gsap.quickTo(btn, 'x', { duration: 0.22, ease: 'power2.out' })
+    const yTo = gsap.quickTo(btn, 'y', { duration: 0.22, ease: 'power2.out' })
     btn.addEventListener('mousemove', (e) => {
       const rect = btn.getBoundingClientRect()
       const x = e.clientX - rect.left - rect.width / 2
       const y = e.clientY - rect.top - rect.height / 2
-      gsap.to(btn, { x: x * 0.15, y: y * 0.15, duration: 0.3 })
+      xTo(x * 0.12)
+      yTo(y * 0.12)
     })
     btn.addEventListener('mouseleave', () => {
-      gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1,0.5)' })
+      xTo(0)
+      yTo(0)
     })
   })
 }

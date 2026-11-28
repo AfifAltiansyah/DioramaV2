@@ -59,19 +59,25 @@ function initPortfolioGrid() {
     scrollTrigger: { trigger: '#portfolioGrid', start: 'top 85%', once: true },
   })
 
-  // Hover parallax effect on portfolio items
+  if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  // Hover parallax effect on portfolio items, using reusable tweens instead
+  // of creating a new animation for every mouse event.
   document.querySelectorAll<HTMLElement>('.portfolio-thumb').forEach((thumb) => {
     const image = thumb.querySelector<HTMLElement>('.portfolio-image')
+    if (!image) return
+    const xTo = gsap.quickTo(image, 'x', { duration: 0.32, ease: 'power2.out' })
+    const yTo = gsap.quickTo(image, 'y', { duration: 0.32, ease: 'power2.out' })
     thumb.addEventListener('mousemove', (e) => {
       const rect = thumb.getBoundingClientRect()
       const x = (e.clientX - rect.left - rect.width / 2) / rect.width
       const y = (e.clientY - rect.top - rect.height / 2) / rect.height
-      if (image) {
-        gsap.to(image, { x: x * 14, y: y * 14, duration: 0.6, ease: 'power2.out' })
-      }
+      xTo(x * 10)
+      yTo(y * 10)
     })
     thumb.addEventListener('mouseleave', () => {
-      if (image) gsap.to(image, { x: 0, y: 0, duration: 0.6 })
+      xTo(0)
+      yTo(0)
     })
   })
 }

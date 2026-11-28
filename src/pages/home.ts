@@ -101,18 +101,22 @@ function initServicesShowcase() {
     scrollTrigger: { trigger: section, start: 'top 68%', once: true },
   })
 
-  gsap.utils.toArray<HTMLElement>('.services-mosaic-column').forEach((column, index) => {
-    gsap.to(column, {
-      y: index === 1 ? -94 : 94,
-      ease: 'none',
-      scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1.1 },
+  if (window.matchMedia('(pointer: fine)').matches) {
+    gsap.utils.toArray<HTMLElement>('.services-mosaic-column').forEach((column, index) => {
+      gsap.to(column, {
+        y: index === 1 ? -94 : 94,
+        ease: 'none',
+        scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1.1 },
+      })
     })
-  })
+  }
 }
 
 function initTestimonials() {
   const testimonials = document.querySelectorAll<HTMLElement>('.testimonial')
   const dots = document.querySelectorAll<HTMLButtonElement>('.dot')
+  const section = document.querySelector<HTMLElement>('.testimonials')
+  if (!section || testimonials.length < 2) return
   let current = 0, timer: number
 
   function goTo(idx: number) {
@@ -125,12 +129,25 @@ function initTestimonials() {
     gsap.fromTo(testimonials[current], { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5 })
   }
 
-  timer = window.setInterval(() => goTo((current + 1) % testimonials.length), 5000)
+  const stopAutoplay = () => {
+    window.clearInterval(timer)
+  }
+  const syncAutoplay = () => {
+    stopAutoplay()
+    if (!section.classList.contains('is-visible') || document.hidden) return
+    timer = window.setInterval(() => goTo((current + 1) % testimonials.length), 5000)
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    section.classList.toggle('is-visible', entry.isIntersecting)
+    syncAutoplay()
+  }, { threshold: 0.15 })
+  observer.observe(section)
+  document.addEventListener('visibilitychange', syncAutoplay)
+
   dots.forEach((dot) => {
     dot.addEventListener('click', () => {
-      clearInterval(timer)
       goTo(parseInt(dot.dataset.idx || '0', 10))
-      timer = window.setInterval(() => goTo((current + 1) % testimonials.length), 5000)
+      syncAutoplay()
     })
   })
 }
