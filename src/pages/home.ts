@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 import {
   initNav, initCursor, initScrollReveals, initCounters,
-  initMagnetic, initPageTransitions, initSmoothAnchor
+  initMagnetic, initPageTransitions, initSmoothAnchor, initScrollContinuity
 } from '../utils/page-init'
 import { initLoader } from '../utils/loader'
 
@@ -14,6 +14,7 @@ async function boot() {
   await initLoader()
   initCursor()
   initNav()
+  initScrollContinuity()
   initScrollReveals()
   initCounters()
   initMagnetic()

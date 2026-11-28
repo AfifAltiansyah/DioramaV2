@@ -103,6 +103,65 @@ export function initPageTransitions(): void {
   })
 }
 
+// ── Scroll continuity: one shared, scroll-linked motion language ──
+export function initScrollContinuity(): void {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  const progress = document.createElement('div')
+  progress.className = 'scroll-progress'
+  progress.setAttribute('aria-hidden', 'true')
+  progress.innerHTML = '<span></span>'
+  document.body.append(progress)
+
+  gsap.to(progress.firstElementChild, {
+    scaleX: 1,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: document.documentElement,
+      start: 'top top',
+      end: 'max',
+      scrub: 0.35,
+    },
+  })
+
+  // Keep ambient light and page artwork moving at different rates as each
+  // scene enters and leaves the viewport. This stays tied to native scrolling.
+  gsap.utils.toArray<HTMLElement>(
+    '.page-hero-gradient, .services-bg, .mission-bg, .team-bg, .awards-bg, .process-bg, .faq-bg, .cta-strip-bg',
+  ).forEach((layer) => {
+    const scene = layer.closest('section') || layer.parentElement
+    if (!scene) return
+
+    gsap.fromTo(layer, { yPercent: -9 }, {
+      yPercent: 9,
+      ease: 'none',
+      scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+    })
+  })
+
+  // Artwork gets a restrained depth shift instead of a one-time entrance only.
+  gsap.utils.toArray<HTMLElement>(
+    '.portfolio-placeholder, .story-img, .about-img-placeholder, .service-row-placeholder, .team-photo',
+  ).forEach((art) => {
+    const scene = art.closest('section') || art
+    gsap.fromTo(art, { '--scroll-depth': '-5%' }, {
+      '--scroll-depth': '5%',
+      ease: 'none',
+      scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: 0.7 },
+    })
+  })
+
+  // Section headings reverse naturally when visitors scroll back up.
+  gsap.utils.toArray<HTMLElement>('.section-header').forEach((heading) => {
+    gsap.fromTo(heading, { y: 24, autoAlpha: 0.72 }, {
+      y: 0,
+      autoAlpha: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: heading, start: 'top 88%', end: 'top 52%', scrub: 0.55 },
+    })
+  })
+}
+
 // ── Generic scroll reveals ───────────────────────────────────
 export function initScrollReveals(): void {
   gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {

@@ -2173,6 +2173,37 @@ body { background-image: radial-gradient(ellipse at 50% 0%,rgba(18,61,93,.11),tr
   .portfolio-overlay { padding: 1rem; }
 }
 
+/* Scroll-linked motion: subtle depth, chapter rhythm, and reading progress */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1201;
+  height: 2px;
+  pointer-events: none;
+  background: rgba(255,255,255,.04);
+}
+.scroll-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg,#2788c7,#8bd1ff 52%,#d9f1ff);
+  box-shadow: 0 0 14px rgba(78,177,235,.45);
+}
+.portfolio-placeholder::before {
+  transform: translate3d(0,var(--scroll-depth,0%),0) scale(1.02);
+}
+.story-img, .about-img-placeholder, .service-row-placeholder, .team-photo {
+  background-position: 50% var(--scroll-depth,50%);
+  background-size: 112% 112%;
+}
+.section-header { will-change: transform, opacity; }
+
+@media (prefers-reduced-motion: reduce) {
+  .section-header { will-change: auto; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .service-card, .portfolio-placeholder::before, .portfolio-info, .portfolio-play { transition: none; }
 }
