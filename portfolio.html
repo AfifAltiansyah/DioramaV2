@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio Diorama Production - Wedding, Corporate, Commercial & Documentary" />
+  <title>Portfolio — Diorama Production</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <nav class="nav scrolled" id="nav">
+    <div class="nav-inner">
+      <a href="/index.html" class="nav-logo"><img src="/logo.png" alt="Diorama Production" /></a>
+      <ul class="nav-links">
+        <li><a href="/about.html" class="nav-link">About</a></li>
+        <li><a href="/services.html" class="nav-link">Services</a></li>
+        <li><a href="/portfolio.html" class="nav-link nav-link--active">Portfolio</a></li>
+        <li><a href="/contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <ul class="mobile-links">
+      <li><a href="/about.html" class="mobile-link">About</a></li>
+      <li><a href="/services.html" class="mobile-link">Services</a></li>
+      <li><a href="/portfolio.html" class="mobile-link">Portfolio</a></li>
+      <li><a href="/contact.html" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="page-hero-bg">
+        <div class="hero-grain"></div>
+        <div class="page-hero-gradient"></div>
+        <div class="film-strip film-strip--left"><div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div></div>
+        <div class="film-strip film-strip--right"><div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div></div>
+      </div>
+      <div class="container page-hero-inner">
+        <div class="page-hero-content">
+          <div class="page-hero-eyebrow">Our Work</div>
+          <h1 class="page-hero-title">The <em>Portfolio</em></h1>
+          <p class="page-hero-sub">500+ proyek. Ratusan cerita. Satu passion yang tak pernah padam.</p>
+        </div>
+        <div class="page-hero-deco"><span class="page-hero-num">04</span></div>
+      </div>
+      <div class="page-hero-breadcrumb"><a href="/index.html">Home</a><span>/</span><span>Portfolio</span></div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="portfolio-statsbar">
+      <div class="container portfolio-statsbar-inner">
+        <div class="pstat"><span class="pstat-num" data-count="500" data-suffix="+">0</span><span class="pstat-label">Total Projects</span></div>
+        <div class="pstat-divider"></div>
+        <div class="pstat"><span class="pstat-num" data-count="200" data-suffix="+">0</span><span class="pstat-label">Happy Clients</span></div>
+        <div class="pstat-divider"></div>
+        <div class="pstat"><span class="pstat-num" data-count="150" data-suffix="+">0</span><span class="pstat-label">Wedding Films</span></div>
+        <div class="pstat-divider"></div>
+        <div class="pstat"><span class="pstat-num" data-count="30" data-suffix="+">0</span><span class="pstat-label">Awards Won</span></div>
+      </div>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <section class="portfolio-full">
+      <div class="container">
+        <div class="portfolio-filter">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="wedding">Wedding</button>
+          <button class="filter-btn" data-filter="corporate">Corporate</button>
+          <button class="filter-btn" data-filter="commercial">Commercial</button>
+          <button class="filter-btn" data-filter="documentary">Documentary</button>
+        </div>
+
+        <div class="portfolio-grid portfolio-grid--full" id="portfolioGrid">
+          <!-- Wedding -->
+          <div class="portfolio-item portfolio-item--large" data-category="wedding">
+            <div class="portfolio-thumb">
+              <div class="portfolio-placeholder" style="background: linear-gradient(135deg,#2A2419,#4A3D2E)"><span>Wedding Film</span></div>
+              <div class="portfolio-overlay">
+                <div class="portfolio-info"><span class="portfolio-category">Wedding</span><h3 class="portfolio-title">Reza & Sinta</h3><p class="portfolio-year">Yogyakarta · 2024</p></div>
+                <div class="portfolio-play">▶</div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-item" data-category="wedding">
+            <div class="portfolio-thumb">
+              <div class="portfolio-placeholder" style="background: linear-gradient(135deg,#1E2A20,#2D3D2A)"><span>Wedding</span></div>
+              <div class="portfolio-overlay">
+                <div class="portfolio-info"><span class="portfolio-category">Wedding</span><h3 class="portfolio-title">Ahmad & Putri</h3><p class="portfolio-year">Bali · 2023</p></div>
+                <div class="portfolio-play">▶</div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-item" data-category="wedding">
+            <div class="portfolio-thumb">
+              <div class="portfolio-placeholder" style="background: linear-gradient(135deg,#2A1E1E,#3D2A2A)"><span>Wedding</span></div>
+              <div class="portfolio-overlay">
+                <div class="portfolio-info"><span class="portfolio-category">Wedding</span><h3 class="portfolio-title">Dodi & Maya</h3><p class="portfolio-year">Jakarta · 2023</p></div>
+                <div class="portfolio-play">▶</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Corporate -->
+          <div class="portfolio-item" data-category="corporate">
+            <div class="portfolio-thumb">
+              <div class="portfolio-placeholder" style="background: linear-gradient(135deg,#1A2030,#263040)"><span>Corporate</span></div>
+              <div class="portfolio-overlay">
+                <div class="portfolio-info"><span class="portfolio-category">Corporate</span><h3 class="portfolio-title">BankBRI Anniversary</h3><p class="portfolio-year">Jakarta · 2024</p></div>
+                <div class="portfolio-play">▶</div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-item portfolio-item--large" data-category="corporate">
+            <div class="portfolio-thumb">
+              <div class="portfolio-placeholder" style="background: linear-gradient(135deg,#201A30,#302540)"><span>Event Coverage</span></div>
+              <div class="portfolio-overlay">
+                <div class="portfolio-info"><span class="portfolio-category">Event</span><h3 class="portfolio-title">Pertamina Summit 2023</h3><p class="portfolio-year">Jakarta · 2023</p></div>
+                <div class="portfolio-play">▶</div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-item" data-category="corporate">
+            <div class="portfolio-thumb">
+              <div class="portfolio-placeholder" style="background: linear-gradient(135deg,#1A2820,#253830)"><span>Corporate</span></div>
+              <div class="portfolio-overlay">
+                <div class="portfolio-info"><span class="portfolio-category">Corporate</span><h3 class="portfolio-title">Telkom Innovation Day</h3><p class="portfolio-year">Jakarta · 2023</p></div>
+                <div class="portfolio-play">▶</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Commercial -->
+          <div class="portfolio-item" data-category="commercial">
+            <div class="portfolio-thumb">
+              <div class="portfolio-placeholder" style="background: linear-gradient(135deg,#2A2020,#3D3030)"><span>Commercial</span></div>
+              <div class="portfolio-overlay">
+                <div class="portfolio-info"><span class="portfolio-category">Commercial</span><h3 class="portfolio-title">Wardah Cosmetics</h3><p class="portfolio-year">Jakarta · 2024</p></div>
+                <div class="portfolio-play">▶</div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-item" data-category="commercial">
+            <div class="portfolio-thumb">
+              <div class="portfolio-placeholder" style="background: linear-gradient(135deg,#1E2820,#2D3A2A)"><span>Commercial</span></div>
+              <div class="portfolio-overlay">
+                <div class="portfolio-info"><span class="portfolio-category">Commercial</span><h3 class="portfolio-title">Tokopedia x UMKM</h3><p class="portfolio-year">Jakarta · 2023</p></div>
+                <div class="portfolio-play">▶</div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-item portfolio-item--large" data-category="commercial">
+            <div class="portfolio-thumb">
+              <div class="portfolio-placeholder" style="background: linear-gradient(135deg,#201A28,#2D2535)"><span>TVC</span></div>
+              <div class="portfolio-overlay">
+                <div class="portfolio-info"><span class="portfolio-category">Commercial</span><h3 class="portfolio-title">Grab Indonesia — Ramadan</h3><p class="portfolio-year">Jakarta · 2022</p></div>
+                <div class="portfolio-play">▶</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Documentary -->
+          <div class="portfolio-item" data-category="documentary">
+            <div class="portfolio-thumb">
+              <div class="portfolio-placeholder" style="background: linear-gradient(135deg,#28201A,#3A2D22)"><span>Documentary</span></div>
+              <div class="portfolio-overlay">
+                <div class="portfolio-info"><span class="portfolio-category">Documentary</span><h3 class="portfolio-title">Nusantara Rasa</h3><p class="portfolio-year">Nationwide · 2023</p></div>
+                <div class="portfolio-play">▶</div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-item" data-category="documentary">
+            <div class="portfolio-thumb">
+              <div class="portfolio-placeholder" style="background: linear-gradient(135deg,#1A2028,#252D38)"><span>Heritage Film</span></div>
+              <div class="portfolio-overlay">
+                <div class="portfolio-info"><span class="portfolio-category">Documentary</span><h3 class="portfolio-title">Jejak Batik</h3><p class="portfolio-year">Solo · 2022</p></div>
+                <div class="portfolio-play">▶</div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-item" data-category="wedding">
+            <div class="portfolio-thumb">
+              <div class="portfolio-placeholder" style="background: linear-gradient(135deg,#28201E,#3A2D2A)"><span>Wedding Film</span></div>
+              <div class="portfolio-overlay">
+                <div class="portfolio-info"><span class="portfolio-category">Wedding</span><h3 class="portfolio-title">Rafi & Indah</h3><p class="portfolio-year">Lombok · 2022</p></div>
+                <div class="portfolio-play">▶</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-strip">
+      <div class="cta-strip-bg"></div>
+      <div class="container cta-strip-inner" data-reveal="up">
+        <div class="cta-strip-content">
+          <h2 class="cta-strip-title">Jadilah bagian dari<br/><em>portofolio kami</em></h2>
+          <p class="cta-strip-sub">Cerita Anda layak untuk diabadikan dengan indah.</p>
+        </div>
+        <a href="/contact.html" class="btn btn-gold">Start Your Project</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-film"><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div><div class="footer-film-hole"></div></div>
+      <div class="container footer-inner">
+        <div class="footer-logo"><img src="/logo.png" alt="Diorama Production" /></div>
+        <nav class="footer-nav"><a href="/about.html">About</a><a href="/services.html">Services</a><a href="/portfolio.html">Portfolio</a><a href="/contact.html">Contact</a></nav>
+        <p class="footer-tagline">Capturing stories that last forever.</p>
+        <p class="footer-copy">© 2024 Diorama Production. All rights reserved. · Jakarta, Indonesia</p>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="/src/pages/portfolio.ts"></script>
+</body>
+</html>
