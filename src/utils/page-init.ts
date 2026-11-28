@@ -18,9 +18,6 @@ export function initNav(): void {
     onLeaveBack: () => nav.classList.remove('scrolled'),
   })
 
-  // If page-hero exists, start nav scrolled on sub-pages
-  if (document.querySelector('.page-hero')) nav.classList.add('scrolled')
-
   let menuOpen = false
   hamburger.setAttribute('aria-expanded', 'false')
   mobileMenu.setAttribute('aria-hidden', 'true')
