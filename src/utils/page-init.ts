@@ -107,7 +107,7 @@ export function initCursor(): void {
 
 // ── Page fade-in ─────────────────────────────────────────────
 export function pageIn(): void {
-  gsap.from('main', { autoAlpha: 0, y: 12, duration: 0.6, ease: 'power2.out', delay: 0.1 })
+  gsap.from('main', { autoAlpha: 0, duration: 0.24, ease: 'power1.out' })
 }
 
 // ── Page transition out on link click ────────────────────────
@@ -143,18 +143,15 @@ export function initPageTransitions(): void {
     if (title) title.textContent = sessionStorage.getItem(titleKey) || currentPageName(window.location.pathname)
     sessionStorage.removeItem(transitionKey)
     sessionStorage.removeItem(titleKey)
-    gsap.set(curtain, { clipPath: 'inset(0 0 0 0)' })
-    const main = document.querySelector<HTMLElement>('main')
-    if (main) gsap.set(main, { autoAlpha: 0, y: 18, scale: 0.99, filter: 'blur(5px)' })
+    gsap.set(curtain, { yPercent: 0 })
     document.documentElement.classList.remove('transition-pending')
     const lockup = curtain.querySelector<HTMLElement>('.transition-lockup')
     if (lockup) gsap.set(lockup, { autoAlpha: 1, y: 0 })
-    const intro = gsap.timeline({ delay: 0.04, onComplete: () => curtain?.classList.add('is-hidden') })
-      .to(lockup, { autoAlpha: 0, y: -10, duration: 0.24, ease: 'power2.in' }, 0)
-      .to(curtain, { clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'power4.inOut' }, 0.08)
-    if (main) intro.to(main, { autoAlpha: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.72, ease: 'power3.out' }, '-=0.46')
+    gsap.timeline({ onComplete: () => curtain?.classList.add('is-hidden') })
+      .to(lockup, { autoAlpha: 0, y: -8, duration: 0.18, ease: 'power2.in' }, 0)
+      .to(curtain, { yPercent: -100, duration: 0.58, ease: 'power3.inOut' }, 0.03)
   } else {
-    gsap.set(curtain, { clipPath: 'inset(100% 0 0 0)' })
+    gsap.set(curtain, { yPercent: 100 })
     document.documentElement.classList.remove('transition-pending')
   }
 
@@ -181,14 +178,12 @@ export function initPageTransitions(): void {
         mobileMenu.inert = true
       }
       curtain?.classList.remove('is-hidden')
-      const main = document.querySelector<HTMLElement>('main')
       const lockup = curtain?.querySelector<HTMLElement>('.transition-lockup')
       const progress = curtain?.querySelector<HTMLElement>('.transition-lockup b')
       const exit = gsap.timeline({ onComplete: () => window.location.assign(destination.href) })
-      if (main) exit.to(main, { autoAlpha: 0.62, y: -12, scale: 0.985, filter: 'blur(4px)', duration: 0.38, ease: 'power2.in' }, 0)
-      exit.to(curtain, { clipPath: 'inset(0 0 0 0)', duration: 0.72, ease: 'power4.inOut' }, '-=0.1')
-      if (lockup) exit.fromTo(lockup, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.34, ease: 'power3.out' }, '-=0.36')
-      if (progress) exit.to(progress, { scaleX: 1, duration: 0.42, ease: 'power2.inOut' }, '-=0.2')
+      exit.to(curtain, { yPercent: 0, duration: 0.46, ease: 'power3.inOut' }, 0)
+      if (lockup) exit.fromTo(lockup, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power2.out' }, 0.12)
+      if (progress) exit.to(progress, { scaleX: 1, duration: 0.3, ease: 'power2.inOut' }, 0.12)
     })
   })
 }
