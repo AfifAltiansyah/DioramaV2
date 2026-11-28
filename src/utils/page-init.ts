@@ -72,10 +72,7 @@ export function initNav(): void {
     })
   }
 
-  // The home loader's logo lands in the same place. Keep it still on arrival.
-  const logo = nav.querySelector<HTMLElement>('.nav-logo')
-  if (logo?.dataset.loaderMatched === 'true') delete logo.dataset.loaderMatched
-  else gsap.from('.nav-logo', { x: -30, autoAlpha: 0, duration: 0.6, delay: 0.1 })
+  gsap.from('.nav-logo', { x: -24, autoAlpha: 0, duration: 0.65, delay: 0.12, ease: 'power3.out' })
   gsap.from('.nav-link', { y: -10, autoAlpha: 0, stagger: 0.08, duration: 0.5, delay: 0.2 })
 }
 
@@ -114,30 +111,50 @@ export function pageIn(): void {
 
 // ── Page transition out on link click ────────────────────────
 export function initPageTransitions(): void {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const supportsCrossDocumentTransitions =
-    'startViewTransition' in document && CSS.supports('view-transition-name: root')
-
-  // Let the browser morph matching elements across full-page navigations.
-  // Older browsers continue to use the animated film-frame curtain below.
-  if (prefersReducedMotion || supportsCrossDocumentTransitions) return
-
   const transitionKey = 'diorama-page-transition'
+  const titleKey = 'diorama-page-transition-title'
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (prefersReducedMotion) {
+    sessionStorage.removeItem(transitionKey)
+    sessionStorage.removeItem(titleKey)
+    document.documentElement.classList.remove('transition-pending')
+    return
+  }
+
   let curtain = document.querySelector<HTMLElement>('.page-transition')
   if (!curtain) {
     curtain = document.createElement('div')
     curtain.className = 'page-transition'
     curtain.setAttribute('aria-hidden', 'true')
-    curtain.innerHTML = '<span>DIORAMA <i>·</i> FILM STUDIO</span>'
+    curtain.innerHTML = '<div class="transition-lockup"><span>DIORAMA / PRODUCTION</span><strong>Stories in motion</strong><i><b></b></i></div>'
     document.body.append(curtain)
   }
 
-  if (sessionStorage.getItem(transitionKey)) {
+  const currentPageName = (pathname: string): string => {
+    const file = pathname.split('/').pop()?.replace(/\.html?$/i, '').toLowerCase() || 'index'
+    const names: Record<string, string> = { index: 'Home', about: 'Our story', portfolio: 'Selected work', services: 'What we do', contact: 'Start a project' }
+    return names[file] || 'Diorama Production'
+  }
+  const entering = sessionStorage.getItem(transitionKey) === '1'
+  const title = curtain.querySelector<HTMLElement>('.transition-lockup strong')
+
+  if (entering) {
+    if (title) title.textContent = sessionStorage.getItem(titleKey) || currentPageName(window.location.pathname)
     sessionStorage.removeItem(transitionKey)
-    gsap.set(curtain, { scaleY: 1, transformOrigin: 'top' })
-    gsap.to(curtain, { scaleY: 0, duration: 0.72, delay: 0.04, ease: 'power4.inOut' })
+    sessionStorage.removeItem(titleKey)
+    gsap.set(curtain, { clipPath: 'inset(0 0 0 0)' })
+    const main = document.querySelector<HTMLElement>('main')
+    if (main) gsap.set(main, { autoAlpha: 0, y: 18, scale: 0.99, filter: 'blur(5px)' })
+    document.documentElement.classList.remove('transition-pending')
+    const lockup = curtain.querySelector<HTMLElement>('.transition-lockup')
+    if (lockup) gsap.set(lockup, { autoAlpha: 1, y: 0 })
+    const intro = gsap.timeline({ delay: 0.04, onComplete: () => curtain?.classList.add('is-hidden') })
+      .to(lockup, { autoAlpha: 0, y: -10, duration: 0.24, ease: 'power2.in' }, 0)
+      .to(curtain, { clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'power4.inOut' }, 0.08)
+    if (main) intro.to(main, { autoAlpha: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.72, ease: 'power3.out' }, '-=0.46')
   } else {
-    gsap.set(curtain, { scaleY: 0, transformOrigin: 'bottom' })
+    gsap.set(curtain, { clipPath: 'inset(100% 0 0 0)' })
+    document.documentElement.classList.remove('transition-pending')
   }
 
   let navigating = false
@@ -153,20 +170,24 @@ export function initPageTransitions(): void {
       if (navigating || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
       e.preventDefault()
       navigating = true
+      if (title) title.textContent = currentPageName(destination.pathname)
       sessionStorage.setItem(transitionKey, '1')
+      sessionStorage.setItem(titleKey, currentPageName(destination.pathname))
       document.getElementById('mobileMenu')?.classList.remove('open')
       const mobileMenu = document.getElementById('mobileMenu')
       if (mobileMenu) {
         mobileMenu.setAttribute('aria-hidden', 'true')
         mobileMenu.inert = true
       }
-      gsap.to(curtain, {
-        scaleY: 1,
-        duration: 0.68,
-        ease: 'power4.inOut',
-        transformOrigin: 'bottom',
-        onComplete: () => window.location.assign(destination.href),
-      })
+      curtain?.classList.remove('is-hidden')
+      const main = document.querySelector<HTMLElement>('main')
+      const lockup = curtain?.querySelector<HTMLElement>('.transition-lockup')
+      const progress = curtain?.querySelector<HTMLElement>('.transition-lockup b')
+      const exit = gsap.timeline({ onComplete: () => window.location.assign(destination.href) })
+      if (main) exit.to(main, { autoAlpha: 0.62, y: -12, scale: 0.985, filter: 'blur(4px)', duration: 0.38, ease: 'power2.in' }, 0)
+      exit.to(curtain, { clipPath: 'inset(0 0 0 0)', duration: 0.72, ease: 'power4.inOut' }, '-=0.1')
+      if (lockup) exit.fromTo(lockup, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.34, ease: 'power3.out' }, '-=0.36')
+      if (progress) exit.to(progress, { scaleX: 1, duration: 0.42, ease: 'power2.inOut' }, '-=0.2')
     })
   })
 }

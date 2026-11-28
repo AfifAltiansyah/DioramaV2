@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./src/style.css" />
+  <script>try { if (sessionStorage.getItem('diorama-page-transition') === '1') document.documentElement.classList.add('transition-pending') } catch {}</script>
 </head>
 <body>
   <div class="cursor" id="cursor"></div>
@@ -28,6 +29,7 @@
         <div class="loader-hole"></div><div class="loader-hole"></div><div class="loader-hole"></div>
       </div>
     </div>
+    <div class="loader-readout"><span id="loaderStatus">Preparing your first frame</span><span id="loaderPercent">00%</span></div>
     <div class="loader-progress"><div class="loader-bar" id="loaderBar"></div></div>
   </div>
 

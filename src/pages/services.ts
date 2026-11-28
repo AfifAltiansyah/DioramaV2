@@ -6,7 +6,6 @@ import { initNav, initCursor, initScrollReveals, initMagnetic, initPageTransitio
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
 
 function boot() {
-  gsap.from('main', { autoAlpha: 0, y: 10, duration: 0.5, delay: 0.1 })
   initCursor()
   initNav()
   initScrollContinuity()
