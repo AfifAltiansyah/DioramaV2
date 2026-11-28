@@ -198,6 +198,60 @@ export function initScrollContinuity(): void {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const finePointer = window.matchMedia('(pointer: fine)').matches
 
+  // Smooth desktop wheel input by easing the real window scroll position.
+  // ScrollTrigger continues reading native scroll, so all scrubbed scenes stay in sync.
+  if (finePointer) {
+    const scrollPosition = { y: window.scrollY }
+    let targetY = window.scrollY
+    const scrollTo = gsap.quickTo(scrollPosition, 'y', {
+      duration: 0.62,
+      ease: 'power3.out',
+      onUpdate: () => window.scrollTo(0, scrollPosition.y),
+      onComplete: () => { targetY = window.scrollY },
+    })
+
+    document.documentElement.classList.add('gsap-wheel-smooth')
+    window.addEventListener('scroll', () => {
+      if (!gsap.isTweening(scrollPosition)) targetY = window.scrollY
+    }, { passive: true })
+    const resumeNativeScroll = () => {
+      gsap.killTweensOf(scrollPosition)
+      scrollPosition.y = targetY = window.scrollY
+    }
+    window.addEventListener('pointerdown', resumeNativeScroll, { passive: true })
+    window.addEventListener('keydown', (event) => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) resumeNativeScroll()
+    })
+
+    window.addEventListener('wheel', (event) => {
+      if (event.defaultPrevented || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
+
+      const element = event.target instanceof Element ? event.target : null
+      if (element?.closest('textarea, select, [contenteditable="true"], [data-native-scroll]')) return
+      for (let parent = element?.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+        const style = window.getComputedStyle(parent)
+        if (!/(auto|scroll)/.test(style.overflowY) || parent.scrollHeight <= parent.clientHeight) continue
+        const canScroll = event.deltaY < 0
+          ? parent.scrollTop > 0
+          : parent.scrollTop + parent.clientHeight < parent.scrollHeight - 1
+        if (canScroll) return
+      }
+
+      const multiplier = event.deltaMode === WheelEvent.DOM_DELTA_LINE
+        ? 16
+        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? window.innerHeight : 1
+      const delta = event.deltaY * multiplier
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+      const baseY = gsap.isTweening(scrollPosition) ? targetY : window.scrollY
+      const nextY = gsap.utils.clamp(0, maxY, baseY + delta)
+      if (nextY === baseY) return
+
+      event.preventDefault()
+      targetY = nextY
+      scrollTo(nextY)
+    }, { passive: false })
+  }
+
   const progress = document.createElement('div')
   progress.className = 'scroll-progress'
   progress.setAttribute('aria-hidden', 'true')

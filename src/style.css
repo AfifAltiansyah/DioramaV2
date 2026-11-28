@@ -37,6 +37,7 @@ html {
   scroll-behavior: smooth;
   overflow-x: hidden;
 }
+html.gsap-wheel-smooth { scroll-behavior: auto; }
 
 body {
   font-family: var(--font-body);
@@ -3151,5 +3152,6 @@ html.transition-pending body > :not(.page-transition) { visibility: hidden !impo
   .page-transition::before, .page-transition::after { width: 72vw; }
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .loader, .page-transition { display: none; }
 }
