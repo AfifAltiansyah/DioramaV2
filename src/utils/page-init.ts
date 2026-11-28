@@ -130,6 +130,9 @@ export function initPageTransitions(): void {
     curtain.innerHTML = '<div class="transition-lockup"><span>DIORAMA / PRODUCTION</span><strong>Stories in motion</strong><i><b></b></i></div>'
     document.body.append(curtain)
   }
+  // Let GSAP own the curtain transform. Keeping a CSS percentage transform
+  // here makes GSAP parse it as a pixel offset and can strand the curtain.
+  gsap.set(curtain, { yPercent: 100 })
 
   const currentPageName = (pathname: string): string => {
     const file = pathname.split('/').pop()?.replace(/\.html?$/i, '').toLowerCase() || 'index'

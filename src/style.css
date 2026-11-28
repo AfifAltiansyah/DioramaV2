@@ -3108,7 +3108,7 @@ html[data-theme="light"] .footer-column p { color: rgba(17,31,40,.82); }
   background:
     radial-gradient(ellipse 54% 68% at 50% 45%,rgba(15,76,116,.28),transparent 74%),
     linear-gradient(155deg,#05080c,#07121b 72%,#05080c);
-  transform: translate3d(0,100%,0);
+  transform: none;
   transform-origin: center;
   backface-visibility: hidden;
   will-change: transform;
