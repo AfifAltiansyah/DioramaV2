@@ -22,9 +22,15 @@ export function initNav(): void {
   if (document.querySelector('.page-hero')) nav.classList.add('scrolled')
 
   let menuOpen = false
+  hamburger.setAttribute('aria-expanded', 'false')
+  mobileMenu.setAttribute('aria-hidden', 'true')
+  mobileMenu.inert = true
   hamburger.addEventListener('click', () => {
     menuOpen = !menuOpen
     mobileMenu.classList.toggle('open', menuOpen)
+    hamburger.setAttribute('aria-expanded', String(menuOpen))
+    mobileMenu.setAttribute('aria-hidden', String(!menuOpen))
+    mobileMenu.inert = !menuOpen
     const lines = hamburger.querySelectorAll('span')
     if (menuOpen) {
       gsap.to(lines[0], { rotation: 45, y: 6.5, duration: 0.3 })
@@ -41,12 +47,33 @@ export function initNav(): void {
     link.addEventListener('click', () => {
       menuOpen = false
       mobileMenu.classList.remove('open')
+      hamburger.setAttribute('aria-expanded', 'false')
+      mobileMenu.setAttribute('aria-hidden', 'true')
+      mobileMenu.inert = true
       const lines = hamburger.querySelectorAll('span')
       gsap.to(lines[0], { rotation: 0, y: 0, duration: 0.3 })
       gsap.to(lines[1], { autoAlpha: 1, duration: 0.2 })
       gsap.to(lines[2], { rotation: 0, y: 0, duration: 0.3 })
     })
   })
+
+  const themeToggle = document.getElementById('themeToggle') as HTMLButtonElement | null
+  if (themeToggle) {
+    const savedTheme = localStorage.getItem('diorama-theme')
+    if (savedTheme === 'light') document.documentElement.dataset.theme = 'light'
+    const syncThemeToggle = () => {
+      const light = document.documentElement.dataset.theme === 'light'
+      themeToggle.setAttribute('aria-pressed', String(light))
+      themeToggle.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode')
+    }
+    syncThemeToggle()
+    themeToggle.addEventListener('click', () => {
+      const light = document.documentElement.dataset.theme !== 'light'
+      document.documentElement.dataset.theme = light ? 'light' : 'dark'
+      localStorage.setItem('diorama-theme', light ? 'light' : 'dark')
+      syncThemeToggle()
+    })
+  }
 
   // Nav in
   gsap.from('.nav-logo', { x: -30, autoAlpha: 0, duration: 0.6, delay: 0.1 })
@@ -88,16 +115,50 @@ export function pageIn(): void {
 
 // ── Page transition out on link click ────────────────────────
 export function initPageTransitions(): void {
+  const transitionKey = 'diorama-page-transition'
+  let curtain = document.querySelector<HTMLElement>('.page-transition')
+  if (!curtain) {
+    curtain = document.createElement('div')
+    curtain.className = 'page-transition'
+    curtain.setAttribute('aria-hidden', 'true')
+    curtain.innerHTML = '<span>DIORAMA <i>·</i> FILM STUDIO</span>'
+    document.body.append(curtain)
+  }
+
+  if (sessionStorage.getItem(transitionKey)) {
+    sessionStorage.removeItem(transitionKey)
+    gsap.set(curtain, { scaleY: 1, transformOrigin: 'top' })
+    gsap.to(curtain, { scaleY: 0, duration: 0.72, delay: 0.04, ease: 'power4.inOut' })
+  } else {
+    gsap.set(curtain, { scaleY: 0, transformOrigin: 'bottom' })
+  }
+
+  let navigating = false
   document.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((link) => {
     const href = link.getAttribute('href') || ''
-    if (href.startsWith('#') || href.startsWith('mailto') || href.startsWith('tel') || href.startsWith('http') || link.hasAttribute('target')) return
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || link.hasAttribute('target') || link.hasAttribute('download')) return
+    const destination = new URL(href, window.location.href)
+    if (destination.origin !== window.location.origin) return
     link.addEventListener('click', (e) => {
+      const event = e as MouseEvent
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      if (destination.pathname === window.location.pathname && destination.search === window.location.search && destination.hash === window.location.hash) return
+      if (navigating || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
       e.preventDefault()
-      gsap.to('body', {
-        autoAlpha: 0,
-        duration: 0.25,
-        ease: 'power2.in',
-        onComplete: () => { window.location.href = href },
+      navigating = true
+      sessionStorage.setItem(transitionKey, '1')
+      document.getElementById('mobileMenu')?.classList.remove('open')
+      const mobileMenu = document.getElementById('mobileMenu')
+      if (mobileMenu) {
+        mobileMenu.setAttribute('aria-hidden', 'true')
+        mobileMenu.inert = true
+      }
+      gsap.to(curtain, {
+        scaleY: 1,
+        duration: 0.68,
+        ease: 'power4.inOut',
+        transformOrigin: 'bottom',
+        onComplete: () => window.location.assign(destination.href),
       })
     })
   })
@@ -141,8 +202,8 @@ export function initScrollContinuity(): void {
 
   // Real portfolio photography travels through its clipped frame as visitors
   // scroll, making the parallax visible without moving the card or its caption.
-  gsap.utils.toArray<HTMLElement>('.portfolio-image').forEach((image) => {
-    const frame = image.closest('.portfolio-thumb') || image
+  gsap.utils.toArray<HTMLElement>('.portfolio-image, .showcase-image').forEach((image) => {
+    const frame = image.closest('.portfolio-thumb, .showcase-frame') || image
     gsap.fromTo(image, { yPercent: -13, scale: 1.08 }, {
       yPercent: 13,
       scale: 1.08,

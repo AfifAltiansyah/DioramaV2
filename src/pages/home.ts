@@ -29,21 +29,13 @@ async function boot() {
 
 function initHero() {
   const tl = gsap.timeline({ delay: 0.2 })
-  tl.to('.hero-eyebrow', { autoAlpha: 1, duration: 0.6 }, 0)
+  tl.fromTo('.hero-eyebrow', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 0)
     .from('.hero-line-left', { scaleX: 0, transformOrigin: 'left', duration: 0.8 }, 0.2)
     .from('.hero-line-right', { scaleX: 0, transformOrigin: 'right', duration: 0.8 }, 0.2)
-    .to('.hero-title-line', { autoAlpha: 1, stagger: 0.15, duration: 0.9, ease: 'power4.out' }, 0.4)
-    .from('.hero-title-line', { y: 60, stagger: 0.15, duration: 0.9, ease: 'power4.out' }, 0.4)
-    .to('.hero-title-em', { autoAlpha: 1, duration: 0.8 }, 0.6)
-    .from('.hero-title-em', { y: 50, duration: 0.8, ease: 'power4.out' }, 0.6)
-    .to('.hero-title-gold', { autoAlpha: 1, duration: 0.8 }, 0.8)
-    .from('.hero-title-gold', { y: 40, duration: 0.8, ease: 'power4.out' }, 0.8)
-    .to('.hero-desc', { autoAlpha: 1, y: 0, duration: 0.7 }, 1)
-    .from('.hero-desc', { y: 24, duration: 0.7 }, 1)
-    .to('.hero-actions', { autoAlpha: 1, duration: 0.6 }, 1.2)
-    .from('.hero-actions', { y: 20, duration: 0.6 }, 1.2)
-    .to('.hero-scroll', { autoAlpha: 1, duration: 0.6 }, 1.4)
-    .to('.hero-reel', { autoAlpha: 1, duration: 0.6 }, 1.5)
+    .fromTo('.hero-title-line', { autoAlpha: 0, y: 54 }, { autoAlpha: 1, y: 0, stagger: 0.14, duration: 0.9, ease: 'power4.out' }, 0.26)
+    .fromTo('.hero-desc', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 0.55)
+    .fromTo('.hero-actions', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 0.72)
+    .from('.hero-showcase', { y: 58, autoAlpha: 0, scale: 0.985, duration: 1, ease: 'power3.out' }, 0.9)
 
   gsap.from('.film-hole', { autoAlpha: 0, stagger: { each: 0.05, from: 'random' }, delay: 0.5, duration: 0.4 })
 

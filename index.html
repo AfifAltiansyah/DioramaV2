@@ -34,23 +34,14 @@
   <nav class="nav" id="nav">
     <div class="nav-inner">
       <a href="./index.html" class="nav-logo"><img src="./logo.png" alt="Diorama Production" /></a>
-      <ul class="nav-links">
-        <li><a href="./index.html" class="nav-link nav-link--active">Home</a></li>
-        <li><a href="./about.html" class="nav-link">About</a></li>
-        <li><a href="./services.html" class="nav-link">Services</a></li>
-        <li><a href="./portfolio.html" class="nav-link">Portfolio</a></li>
-      </ul>
-      <a href="./contact.html" class="nav-cta">Let’s Connect <span aria-hidden="true">↗</span></a>
+      <ul class="nav-links"><li><a href="./index.html" class="nav-link nav-link--active">Home</a></li><li><a href="./about.html" class="nav-link">About Us</a></li><li><a href="./portfolio.html" class="nav-link">Works</a></li><li><a href="./services.html" class="nav-link">Services</a></li></ul>
+      <div class="nav-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false"><span></span></button>
+      <a href="./contact.html" class="nav-cta">Let’s Connect <span aria-hidden="true">↗</span></a></div>
       <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
   <div class="mobile-menu" id="mobileMenu">
-    <ul class="mobile-links">
-      <li><a href="./about.html" class="mobile-link">About</a></li>
-      <li><a href="./services.html" class="mobile-link">Services</a></li>
-      <li><a href="./portfolio.html" class="mobile-link">Portfolio</a></li>
-      <li><a href="./contact.html" class="mobile-link">Contact</a></li>
-    </ul>
+    <ul class="mobile-links"><li><a href="./index.html" class="mobile-link">Home</a></li><li><a href="./about.html" class="mobile-link">About Us</a></li><li><a href="./portfolio.html" class="mobile-link">Works</a></li><li><a href="./services.html" class="mobile-link">Services</a></li><li><a href="./contact.html" class="mobile-link">Contact</a></li></ul>
   </div>
 
   <main>
@@ -72,20 +63,41 @@
         </div>
       </div>
       <div class="hero-content">
-        <div class="hero-eyebrow"><span class="hero-eyebrow-text">Independent Film Studio · Jakarta, Est. 2010</span></div>
+        <div class="hero-eyebrow"><span class="hero-eyebrow-text">Independent Film Studio · Jakarta</span></div>
         <h1 class="hero-title">
-          <span class="hero-title-line">Capturing <em class="hero-title-em">stories</em></span>
-          <span class="hero-title-line">that last <span class="hero-title-gold">forever.</span></span>
+          <span class="hero-title-line">Stories <em class="hero-title-em">in motion.</em></span>
+          <span class="hero-title-line"><em class="hero-title-em">Made to</em> <span class="hero-title-gold">last.</span></span>
         </h1>
-        <p class="hero-desc">Cinematic films for the moments, people, and brands that matter.</p>
+        <p class="hero-desc">Films that turn the moments, people, and brands you love into stories worth keeping.</p>
         <div class="hero-actions">
           <a href="./contact.html" class="btn btn-gold">Get in touch <span aria-hidden="true">↗</span></a>
           <a href="./portfolio.html" class="btn btn-outline">See our work</a>
         </div>
       </div>
-      <div class="hero-scroll">
-        <span class="hero-scroll-text">Scroll</span>
-        <div class="hero-scroll-line"></div>
+
+      <div class="hero-showcase" aria-label="Diorama Production film reel">
+        <div class="showcase-chrome">
+          <span class="showcase-brand"><i></i> DIORAMA / STORYBOARD</span>
+          <span class="showcase-title">A FEW FRAMES FROM OUR WORLD</span>
+          <span class="showcase-index">REEL 01 <span>↗</span></span>
+        </div>
+        <div class="showcase-gallery">
+          <a href="./portfolio.html" class="showcase-frame showcase-frame--feature" aria-label="Explore wedding films">
+            <img class="showcase-image" src="https://images.unsplash.com/photo-1774927062109-ec5dc79c7aa8?auto=format&fit=crop&w=1800&q=85" alt="A couple dancing at their wedding reception" fetchpriority="high" />
+            <span class="showcase-frame-label"><small>01 / WEDDING FILM</small><strong>Every moment, remembered.</strong></span>
+          </a>
+          <div class="showcase-stack">
+            <a href="./portfolio.html" class="showcase-frame">
+              <img class="showcase-image" src="https://images.unsplash.com/photo-1781127445140-969397fa151c?auto=format&fit=crop&w=1100&q=85" alt="A film crew gathered around a cinema camera" loading="lazy" />
+              <span class="showcase-frame-label"><small>02 / PRODUCTION</small><strong>Made behind the scenes.</strong></span>
+            </a>
+            <a href="./portfolio.html" class="showcase-frame">
+              <img class="showcase-image" src="https://images.unsplash.com/photo-1768396855390-0728fa9c21e1?auto=format&fit=crop&w=1100&q=85" alt="A stage and guests at a corporate event" loading="lazy" />
+              <span class="showcase-frame-label"><small>03 / BRAND STORIES</small><strong>Built to move people.</strong></span>
+            </a>
+          </div>
+        </div>
+        <div class="showcase-timeline"><span>STORYBOARD</span><div><i></i></div><span>00:18 <b>/</b> 01:42</span></div>
       </div>
       <div class="hero-reel">
         <span class="hero-reel-num" id="reelCounter">000</span>
