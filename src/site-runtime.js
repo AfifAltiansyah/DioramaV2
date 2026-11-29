@@ -243,7 +243,7 @@ if (quoteSection && 'IntersectionObserver' in window) {
   const quoteLoader = new IntersectionObserver(([entry], observer) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
-    import('./quote-scene.js').then(({ initQuoteThreeScene }) => initQuoteThreeScene(quoteSection));
+    import('./quote-scene').then(({ initQuoteThreeScene }) => initQuoteThreeScene(quoteSection));
   }, { rootMargin: '220px 0px' });
   quoteLoader.observe(quoteSection);
 }

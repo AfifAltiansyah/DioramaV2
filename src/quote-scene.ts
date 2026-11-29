@@ -4,7 +4,23 @@ import {
   PointsMaterial, Scene, SRGBColorSpace, WebGLRenderer
 } from 'three';
 
-export function initQuoteThreeScene(section){
+interface Particle {
+  x: number;
+  y: number;
+  z: number;
+  phase: number;
+  drift: number;
+  depth: number;
+}
+
+interface MovedParticle {
+  x: number;
+  y: number;
+  z: number;
+  depth: number;
+}
+
+export function initQuoteThreeScene(section: HTMLElement): void {
 
   const orb = section.querySelector('.quote-depth-orb') || document.createElement('div');
   orb.classList.add('quote-depth-orb');
@@ -62,7 +78,7 @@ export function initQuoteThreeScene(section){
   field.add(links);
 
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-  let particles = [];
+  let particles: Particle[] = [];
   let pointPositions = new Float32Array(0);
   let linkPositions = new Float32Array(0);
   let linkColors = new Float32Array(0);
@@ -113,7 +129,7 @@ export function initQuoteThreeScene(section){
     const shiftX = pointer.x * 17 + progress * 8;
     const shiftY = -pointer.y * 13 - progress * 11;
     const positions = pointGeometry.attributes.position.array;
-    const moved = [];
+    const moved: MovedParticle[] = [];
 
     particles.forEach((particle, i) => {
       const floatY = staticFrame ? 0 : Math.sin(time * .00045 + particle.phase) * particle.drift;
@@ -154,7 +170,7 @@ export function initQuoteThreeScene(section){
     renderer.render(scene, camera);
   };
 
-  const animate = (time) => {
+  const animate = (time: number) => {
     if (!visible || document.hidden) return;
     pointer.x += (pointer.tx - pointer.x) * .075;
     pointer.y += (pointer.ty - pointer.y) * .075;
@@ -164,7 +180,7 @@ export function initQuoteThreeScene(section){
     if (visible && !document.hidden && !reduceMotion) renderer.setAnimationLoop(animate);
   };
   const stop = () => renderer.setAnimationLoop(null);
-  const onPointer = (event) => {
+  const onPointer = (event: PointerEvent) => {
     const rect = section.getBoundingClientRect();
     pointer.tx = (event.clientX - rect.left) / rect.width - .5;
     pointer.ty = (event.clientY - rect.top) / rect.height - .5;
