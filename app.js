@@ -1,3 +1,10 @@
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+window.gsap = gsap;
+window.ScrollTrigger = ScrollTrigger;
+gsap.registerPlugin(ScrollTrigger);
+
 const A='https://images.unsplash.com/';
 const photos={hero:'photo-1536240478700-b869070f9279',film:'photo-1485846234645-a62644f84728',portrait:'photo-1534528741775-53994a69daeb',celebration:'photo-1519741497674-611481863552',editorial:'photo-1529139574466-a303027c1d8b',event:'photo-1492684223066-81342ee5ff30',studio:'photo-1492619375914-88005aa9e8fb',camera:'photo-1516035069371-29a1b244cc32',web:'photo-1460925895917-afdab827c52f',design:'photo-1558655146-d09347e92766',light:'photo-1500530855697-b586d89ba3ee',team:'photo-1521737711867-e3b97375f902',fashion:'photo-1483985988355-763728e1935b'};
 const img=(key,w=1200)=>`${A}${photos[key]||photos.film}?auto=format&fit=crop&w=${w}&q=82`;
@@ -230,123 +237,13 @@ const form=document.getElementById('inquiry-form');if(form){const q=new URLSearc
   else video.addEventListener('loadedmetadata', setupHeroScrub, { once: true });
 })();
 
-// A lightweight depth field gives the studio note a subtle, scroll-linked parallax.
-(function initQuoteParticles(){
-  const section = document.querySelector('.quote');
-  if (!section) return;
-  const canvas = document.createElement('canvas');
-  canvas.className = 'quote-particles';
-  canvas.setAttribute('aria-hidden', 'true');
-  const orb = section.querySelector('.quote-depth-orb') || document.createElement('div');
-  orb.classList.add('quote-depth-orb');
-  orb.setAttribute('aria-hidden', 'true');
-  if (!orb.parentElement) section.prepend(orb);
-  section.prepend(canvas);
-  const ctx = canvas.getContext('2d', { alpha: true });
-  if (!ctx) return;
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-  let width = 0, height = 0, dpr = 1, progress = 0, visible = false, raf = 0, last = 0;
-  let particles = [];
-  const count = () => Math.max(28, Math.min(64, Math.round(width * height / 15000)));
-  const resize = () => {
-    const rect = section.getBoundingClientRect();
-    width = Math.max(1, rect.width);
-    height = Math.max(1, rect.height);
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    particles = Array.from({ length: count() }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      z: .2 + Math.random() * .8,
-      r: .8 + Math.random() * 1.6,
-      phase: Math.random() * Math.PI * 2,
-      drift: .12 + Math.random() * .38
-    }));
-    draw(0, true);
-  };
-  const updateProgress = () => {
-    const rect = section.getBoundingClientRect();
-    progress = Math.max(-1, Math.min(1, (innerHeight - rect.top) / (innerHeight + rect.height) * 2 - 1));
-  };
-  const draw = (time, staticFrame = false) => {
-    ctx.clearRect(0, 0, width, height);
-    const mx = pointer.x * 17 + progress * 8;
-    const my = pointer.y * 12 - progress * 11;
-    const points = particles.map((p) => {
-      const floatY = staticFrame ? 0 : Math.sin(time * .00035 + p.phase) * p.drift;
-      let x = p.x + mx * p.z;
-      let y = p.y + my * p.z + floatY;
-      if (x < -10) x += width + 20; else if (x > width + 10) x -= width + 20;
-      if (y < -10) y += height + 20; else if (y > height + 10) y -= height + 20;
-      return { x, y, z: p.z };
-    });
-
-    for (let i = 0; i < points.length; i++) {
-      const a = points[i];
-      for (let j = i + 1; j < points.length; j++) {
-        const b = points[j];
-        const dx = a.x - b.x, dy = a.y - b.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 105) {
-          ctx.strokeStyle = `rgba(143,117,20,${(1 - dist / 105) * .22 * Math.min(a.z, b.z)})`;
-          ctx.lineWidth = .6;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        }
-      }
-    }
-    points.forEach((p, i) => {
-      const alpha = .28 + p.z * .65;
-      const radius = particles[i].r * (.65 + p.z * .85);
-      ctx.save();
-      ctx.shadowColor = 'rgba(183,154,55,.85)';
-      ctx.shadowBlur = 5 + p.z * 7;
-      ctx.fillStyle = `rgba(238,220,164,${alpha})`;
-      ctx.beginPath(); ctx.arc(p.x, p.y, radius, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-    });
-  };
-  const frame = (time) => {
-    raf = 0;
-    if (!visible || document.hidden) return;
-    const elapsed = Math.min(48, time - (last || time));
-    last = time;
-    const easing = 1 - Math.pow(.001, elapsed / 1000);
-    pointer.x += (pointer.tx - pointer.x) * easing;
-    pointer.y += (pointer.ty - pointer.y) * easing;
-    draw(time);
-    raf = requestAnimationFrame(frame);
-  };
-  const start = () => {
-    if (reduceMotion || !visible || document.hidden || raf) return;
-    raf = requestAnimationFrame(frame);
-  };
-  const onPointer = (event) => {
-    const rect = section.getBoundingClientRect();
-    pointer.tx = (event.clientX - rect.left) / rect.width - .5;
-    pointer.ty = (event.clientY - rect.top) / rect.height - .5;
-    section.style.setProperty('--quote-pointer-x', `${pointer.tx * 20}px`);
-    section.style.setProperty('--quote-pointer-y', `${pointer.ty * 16}px`);
-  };
-  const onScroll = () => {
-    updateProgress();
-    section.style.setProperty('--quote-scroll-y', `${progress * -14}px`);
-    if (!reduceMotion) start();
-  };
-
-  resize();
-  updateProgress();
-  const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (visible) { updateProgress(); draw(performance.now(), reduceMotion); start(); }
-    else if (raf) { cancelAnimationFrame(raf); raf = 0; last = 0; }
-  }, { rootMargin: '80px 0px' });
-  observer.observe(section);
-  window.addEventListener('resize', resize, { passive: true });
-  window.addEventListener('scroll', onScroll, { passive: true });
-  if (!reduceMotion) section.addEventListener('pointermove', onPointer, { passive: true });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; } else start(); });
-})();
+// Load the Three.js layer only on the homepage, shortly before the studio-note section enters view.
+const quoteSection = document.querySelector('.quote');
+if (quoteSection && 'IntersectionObserver' in window) {
+  const quoteLoader = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    import('./quote-scene.js').then(({ initQuoteThreeScene }) => initQuoteThreeScene(quoteSection));
+  }, { rootMargin: '220px 0px' });
+  quoteLoader.observe(quoteSection);
+}
