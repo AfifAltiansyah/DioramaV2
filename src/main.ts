@@ -1,31 +1,86 @@
-/** Vite entry point for DioRama's multi-page experience. */
-import './site.css';
+import Lenis from 'lenis';
+import { gsap } from 'gsap';
+import './style.css';
+import { defaultContent, mergeContent } from './content';
+import { supabase } from './supabase';
+let siteContent=structuredClone(defaultContent);
+if(supabase){const {data,error}=await supabase.from('site_content').select('content').eq('id',1).maybeSingle();if(!error&&data?.content)siteContent=mergeContent(data.content);}
+const projects=siteContent.projects;
+const packages=siteContent.packages;
+const studioEmail=siteContent.settings.email;
+const copy=(page:string,key:string)=>siteContent.pages[page]?.[key]??'';
+const img=(p:number,alt:string,cls='')=>`<img class="${cls}" src="${projects[(p+projects.length)%projects.length]?.src ?? ''}" alt="${projects[(p+projects.length)%projects.length]?.alt ?? alt}" loading="lazy">`;
+const header = () => `<header class="site-header"><a class="brand" href="/" aria-label="DioRamaStudio home"><span class="brand-mark">D</span><span>DioRama<span class="brand-light">Studio</span><small>PHOTO · DIGITAL · OBJECTS</small></span></a><button class="menu-toggle" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button><nav class="nav-links"><a href="/work">Selected work</a><a href="/photography">Photography</a><a href="/packages">Websites</a><a class="nav-cta" href="/contact">Start a project <span>↗</span></a></nav></header>`;
+const footer = () => `<footer class="site-footer"><a class="brand" href="/"><span class="brand-mark">D</span><span>DioRama<span class="brand-light">Studio</span><small>MADE WITH INTENTION IN INDONESIA</small></span></a><p>Good work should make you feel something.</p><div class="footer-links"><a href="/photography">Photography</a><a href="/packages">Web design</a><a href="/contact">Contact</a><a href="mailto:hello@dioramastudio.com">Email ↗</a></div><span class="copyright">© ${new Date().getFullYear()} DIORAMASTUDIO</span></footer>`;
+const sectionIntro=(eyebrow:string,title:string,body:string)=>`<div class="section-heading"><p class="eyebrow">${eyebrow}</p><h2>${title}</h2><p class="section-copy">${body}</p></div>`;
+const projectCard=(i:number)=>`<a class="project-card" href="/photography" aria-label="Explore ${projects[i]?.title}"><div class="project-image">${img(i,projects[i]?.title ?? 'Studio photograph')}<span class="image-arrow">↗</span></div><div class="project-meta"><span>${projects[i]?.title ?? 'A moment, kept'}</span><span>${projects[i]?.category ?? 'Photography'}</span></div></a>`;
+const packageCard=(p:typeof packages[number],featured=false)=>`<article class="package-card ${featured?'package-featured':''}"><p class="eyebrow">${p.tag}</p><h3>${p.name}</h3><p class="package-price">${p.price}</p><ul>${p.features.map(f=>`<li>${f}</li>`).join('')}</ul><a class="button ${featured?'button-dark':'button-outline'}" href="/order?package=${p.slug}">Choose this package <span>↗</span></a></article>`;
 
-type SitePage =
-  | 'home'
-  | 'films'
-  | 'photography'
-  | 'studio'
-  | 'services'
-  | 'web-design'
-  | 'about'
-  | 'contact';
+function home(){ return `<main class="home-page">
+  <section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span> INDEPENDENT CREATIVE STUDIO · INDONESIA</p><h1>Make it<br>feel <em>real.</em></h1><p class="hero-lede">Photography with feeling.<br>Websites with purpose.</p><div class="hero-actions"><a href="#work" class="button button-light">Explore our work <span>↓</span></a><a href="/contact" class="text-link">Have a project in mind? <span>↗</span></a></div><div class="hero-foot"><span>01 — THE STUDIO</span><span>SCROLL TO WANDER ↓</span></div></div><div class="hero-art"><div class="art-halo"></div><div class="studio-fallback" aria-hidden="true"><span class="studio-backdrop"></span><span class="studio-table"></span><span class="studio-monitor"><i></i></span><span class="studio-tripod"><i></i><b></b></span><span class="studio-softbox"><i></i><b></b></span><span class="studio-frame"><i></i></span><span class="studio-plinth"></span></div><canvas id="diorama-canvas" aria-label="A miniature three-dimensional photography studio"></canvas><div class="art-label"><span class="label-line"></span><span>THE LITTLE WORLD<br>WHERE IT ALL BEGINS</span></div><div class="art-index">A SMALL STUDIO<br>IN INDONESIA</div></div><a href="#work" class="scroll-cue" aria-label="Scroll to selected work">↓</a></section>
+  <section class="intro-strip"><p>We are a small studio for <span>big-feeling photographs</span> and <span>thoughtful digital spaces.</span> Two disciplines, one point of view.</p><span class="strip-index">02 / WHAT WE DO</span></section>
+  <section id="work" class="work-section section-pad">${sectionIntro('A FEW THINGS WE HAVE MADE','Stories, in their best light.','A collection of moments and digital places, made with care from the first frame to the last detail.')}<div class="project-grid">${projectCard(0)}${projectCard(1)}${projectCard(2)}</div><a class="underlined-link" href="/photography">View all photography <span>↗</span></a></section>
+  <section class="manifesto"><div class="manifesto-image">${img(3,'Portrait made in soft afternoon light')}<div class="photo-note">FIG. 01 &nbsp; A STUDY IN SOFT LIGHT</div></div><div class="manifesto-copy"><p class="eyebrow">A STUDIO WITH TWO SIDES</p><h2>Capture the image.<br><em>Build its world.</em></h2><p>We bring the patience of photography to the way brands show up online. Every image, interface and interaction belongs to the same story.</p><a class="underlined-link" href="/about">A little more about us <span>↗</span></a><span class="manifesto-number">03</span></div></section>
+  <section id="services" class="services-section section-pad">${sectionIntro('THOUGHTFUL BY DESIGN','Two ways to make<br>something matter.','Pick the medium that fits your moment. We will bring the same care to both.')}<div class="service-grid"><a class="service-card service-photo" href="/photography"><span class="service-number">01 / PHOTO</span><div><h3>Photographs<br>that feel like <em>you.</em></h3><span class="service-link">Explore photography ↗</span></div>${img(4,'Studio photography service preview')}</a><a class="service-card service-web" href="/packages"><span class="service-number">02 / DIGITAL</span><div><h3>A website that<br>feels like <em>home.</em></h3><span class="service-link">Explore web design ↗</span></div><div class="wireframe"><span class="wire-nav"></span><span class="wire-image">D</span><span class="wire-copy"></span><span class="wire-copy short"></span></div></a></div></section>
+  <section id="packages" class="packages-section section-pad">${sectionIntro('WEB DESIGN, WITH A CLEAR STARTING POINT','Good work, made attainable.','A few well-considered ways to get started. Every project is custom to you.')}<div class="package-grid">${packages.map((p,i)=>packageCard(p,i===1)).join('')}</div><p class="package-footnote">Need something more bespoke? <a href="/contact">Tell us what you have in mind ↗</a></p></section>
+  <section class="quote-section"><span class="quote-mark">“</span><blockquote>Make things that make people<br><em>stop for a second.</em></blockquote><span class="quote-caption">A SIMPLE NORTH STAR &nbsp; / &nbsp; STUDIO NOTES</span></section>
+  <section class="contact-band"><div><p class="eyebrow">THE NEXT CHAPTER COULD BE YOURS</p><h2>Have a good one<br><em>in mind?</em></h2></div><a href="/contact" class="round-link">Let's talk <span>↗</span></a><span class="contact-decoration">04</span></section>
+</main>`; }
+function subpage(path:string){
+ if(path==='/photography') return `<main class="inner-page"><section class="page-hero"><p class="eyebrow">PHOTOGRAPHY / SELECTED STORIES</p><h1>Hold on to<br><em>how it felt.</em></h1><p>People, places and little details, photographed with room to breathe.</p></section><section class="gallery-grid">${projects.map((p,i)=>`<button class="gallery-card" data-image="${i}" aria-label="View ${p.title}">${img(i,p.title)}<span>${p.title}<small>${p.category}</small></span></button>`).join('')}</section><div class="page-cta"><p>Planning a day worth remembering?</p><a href="/contact" class="button button-light">Let's make photographs <span>↗</span></a></div></main>`;
+ if(path==='/work') return `<main class="inner-page"><section class="page-hero"><p class="eyebrow">SELECTED WORK / IMAGE & INTERFACE</p><h1>Different frames.<br><em>Same feeling.</em></h1><p>A growing collection of the stories we have helped shape.</p></section><div class="work-tabs"><a href="#photography-work">PHOTOGRAPHY <span>06</span></a><a href="#web-work">DIGITAL <span>COMING SOON</span></a></div><section id="photography-work" class="project-grid work-page-grid">${projects.slice(0,6).map((_,i)=>projectCard(i)).join('')}</section><section id="web-work" class="web-coming"><span class="eyebrow">DIGITAL / CASE STUDIES</span><h2>Good things<br>are <em>in progress.</em></h2><a href="/packages" class="underlined-link">See how we work <span>↗</span></a></section></main>`;
+ if(path==='/packages') return `<main class="inner-page"><section class="page-hero"><p class="eyebrow">WEBSITE DESIGN / STARTING POINTS</p><h1>A good website<br>starts with <em>you.</em></h1><p>Choose a starting point. We will shape the details around your business, your audience and the way you want people to feel.</p></section><section class="package-grid package-grid-page">${packages.map((p,i)=>packageCard(p,i===1)).join('')}</section><div class="faq-block"><p class="eyebrow">A FEW THINGS PEOPLE ASK</p><details><summary>What is included in the price?</summary><p>Each package includes a custom design and build based on the scope above. Hosting, domain, copywriting and specialist integrations are scoped separately after we learn what you need.</p></details><details><summary>How does payment work?</summary><p>We confirm the project scope and schedule together first. Deposit and payment milestones are agreed in your proposal before work begins.</p></details><details><summary>Can you make something outside these packages?</summary><p>Absolutely. These are starting points. Share your idea and we will put together a custom scope and quote.</p></details></div></main>`;
+ if(path==='/about') return `<main class="inner-page"><section class="page-hero"><p class="eyebrow">A SMALL STUDIO, A PERSONAL POINT OF VIEW</p><h1>Good work comes<br>from <em>paying attention.</em></h1><p>DioRamaStudio brings photography and website design into one small, thoughtful practice in Indonesia.</p></section><section class="about-story"><div class="about-story-image">${img(5,'Photographic study from the DioRamaStudio collection')}</div><div><p class="eyebrow">WHY DIORAMA</p><h2>A little world,<br>made <em>with care.</em></h2><p>We believe the best work begins by noticing. The warmth in a room. The thing someone almost missed. The detail that makes a brand unmistakably itself.</p><p>We make photographs and websites with that same attention: clear, considered, and full of character.</p><a class="underlined-link" href="/contact">Start a conversation <span>↗</span></a></div></section><section class="process-row"><span>01 &nbsp; Listen</span><span>02 &nbsp; Imagine</span><span>03 &nbsp; Make</span><span>04 &nbsp; Refine</span></section></main>`;
+ if(path==='/contact'||path==='/order') { const chosen=new URLSearchParams(location.search).get('package')??''; const pkg=packages.find(p=>p.slug===chosen); return `<main class="inner-page contact-page"><section class="contact-intro"><p class="eyebrow">${path==='/order'?'YOUR PROJECT / FIRST DETAILS':'A GOOD PLACE TO BEGIN'}</p><h1>Tell us a<br><em>little about it.</em></h1><p>A few details are all we need to start a thoughtful conversation. We will get back to you within two working days.</p>${pkg?`<div class="selected-package"><span class="eyebrow">YOUR STARTING POINT</span><strong>${pkg.name}</strong><small>${pkg.price}</small></div>`:''}<a class="contact-direct" href="mailto:${studioEmail}">Prefer email? &nbsp; ${studioEmail} ↗</a></section><form class="brief-form"><input type="hidden" name="package" value="${pkg?.name??''}"><label>Your name<input name="name" placeholder="How should we call you?" autocomplete="name" required></label><label>Email address<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label><label>What are you looking for?<select name="service" required><option value="">Choose one</option><option>Website design</option><option>Photography</option><option>Both, please</option><option>Something else</option></select></label><label>Anything else we should know?<textarea name="message" rows="4" placeholder="A little about your idea, timing or budget…" required></textarea></label><button class="button button-light" type="submit">Send your note <span>↗</span></button><p class="form-note">This opens an email draft addressed to the studio. Connect a mail service to receive enquiries without the visitor's email app.</p><p class="form-success" role="status" hidden>Your email app should open with the enquiry details.</p></form></main>`; }
+ return home();
+}
 
-const sitePages = new Set<SitePage>([
-  'home',
-  'films',
-  'photography',
-  'studio',
-  'services',
-  'web-design',
-  'about',
-  'contact',
-]);
+const app=document.querySelector<HTMLDivElement>('#app')!;
+const path=window.location.pathname.replace(/\/$/,'')||'/';
+const isHome=path==='/';
+app.innerHTML=`${header()}${isHome?home():subpage(path)}${footer()}<dialog class="lightbox"><button class="lightbox-close" aria-label="Close photo viewer">×</button><button class="lightbox-prev" aria-label="Previous photo">←</button><img alt=""><button class="lightbox-next" aria-label="Next photo">→</button><p></p></dialog>`;
+const pageKey=isHome?'home':path.slice(1)==='order'?'contact':path.slice(1);
+const pageContent=siteContent.pages[pageKey];
+if(pageContent){
+ const setText=(selector:string,key:string)=>{const el=document.querySelector<HTMLElement>(selector);if(el&&pageContent[key])el.textContent=pageContent[key]!;};
+ if(isHome){setText('.hero .eyebrow','heroEyebrow');setText('.hero h1','heroTitle');setText('.hero-lede','heroLead');setText('.intro-strip p','intro');setText('.work-section .section-heading .eyebrow','workEyebrow');setText('.work-section .section-heading h2','workTitle');setText('.work-section .section-copy','workBody');setText('.manifesto-copy h2','manifestoTitle');setText('.manifesto-copy>p:not(.eyebrow)','manifestoBody');setText('.services-section .section-heading h2','servicesTitle');setText('.services-section .section-copy','servicesBody');setText('.quote-section blockquote','quote');}
+ else {setText('.page-hero .eyebrow','eyebrow');setText('.page-hero h1','title');setText('.page-hero>p:last-child','description');}
+ if(pageKey==='about'){setText('.about-story h2','storyTitle');const ps=document.querySelectorAll<HTMLElement>('.about-story>div:last-child>p:not(.eyebrow)');if(ps[0]&&pageContent.storyBody)ps[0].textContent=pageContent.storyBody;if(ps[1]&&pageContent.storyBody2)ps[1].textContent=pageContent.storyBody2;if(pageContent.process){const stages=pageContent.process.split(',');document.querySelectorAll<HTMLElement>('.process-row span').forEach((el,i)=>{if(stages[i])el.textContent=`0${i+1}  ${stages[i]}`;});}}
+ if(pageKey==='packages'){setText('.faq-block>.eyebrow','faqEyebrow');const faq=document.querySelector('.faq-block');if(faq)faq.innerHTML=`<p class="eyebrow">${pageContent.faqEyebrow}</p>${siteContent.faqs.map(f=>`<details><summary>${f.question}</summary><p>${f.answer}</p></details>`).join('')}`;}
+ if(pageKey==='contact'){setText('.contact-intro .eyebrow','eyebrow');setText('.contact-intro h1','title');setText('.contact-intro>p:not(.eyebrow)','description');setText('.brief-form button','submit');}
+}
+const navLabels=siteContent.settings.nav;document.querySelectorAll<HTMLElement>('.nav-links>a').forEach((el,i)=>{if(navLabels[i])el.textContent=navLabels[i]!;});
+const foot=document.querySelector<HTMLElement>('.site-footer>p');if(foot)foot.textContent=siteContent.settings.footer;
+const seo=siteContent.seo[pageKey];if(seo){document.title=seo.title;const meta=document.querySelector<HTMLMetaElement>('meta[name="description"]');if(meta)meta.content=seo.description;const ogTitle=document.querySelector<HTMLMetaElement>('meta[property="og:title"]');if(ogTitle)ogTitle.content=seo.title;const ogDescription=document.querySelector<HTMLMetaElement>('meta[property="og:description"]');if(ogDescription)ogDescription.content=seo.description;}
 
-const requestedPage = document.body.dataset.page as SitePage | undefined;
-document.body.dataset.page = requestedPage && sitePages.has(requestedPage)
-  ? requestedPage
-  : 'home';
+// Scrolling stays native and remains fully usable when reduced motion is requested.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const lenis=new Lenis({duration:1.15,wheelMultiplier:0.86,anchors:true});
+ const tick=(time:number)=>{lenis.raf(time);requestAnimationFrame(tick)}; requestAnimationFrame(tick);
+ gsap.to('.art-halo',{scale:1.08,opacity:.74,duration:4.8,repeat:-1,yoyo:true,ease:'sine.inOut'});
+}
 
-// The legacy site runtime stays isolated while its page templates are migrated incrementally.
-void import('./site-runtime.js');
+const canvas=document.querySelector<HTMLCanvasElement>('#diorama-canvas');
+if(canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(min-width: 720px)').matches){
+ import('./scene').then(({createDiorama})=>createDiorama(canvas)).catch(()=>canvas.classList.add('scene-unavailable'));
+}else if(canvas){canvas.classList.add('scene-lite');}
+
+const menu=document.querySelector<HTMLButtonElement>('.menu-toggle');
+menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));document.querySelector('.nav-links')?.classList.toggle('nav-open',open);});
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{menu?.setAttribute('aria-expanded','false');document.querySelector('.nav-links')?.classList.remove('nav-open')}));
+
+const lightbox=document.querySelector<HTMLDialogElement>('.lightbox');
+let activeImage=0;
+const showImage=(i:number)=>{activeImage=(i+projects.length)%projects.length;const im=lightbox?.querySelector('img');if(im){im.src=projects[activeImage]!.src;im.alt=projects[activeImage]!.alt;}const label=lightbox?.querySelector('p');if(label)label.textContent=`${projects[activeImage]!.title}  /  ${projects[activeImage]!.category}  ·  ${String(activeImage+1).padStart(2,'0')} — ${String(projects.length).padStart(2,'0')}`;};
+document.querySelectorAll<HTMLElement>('[data-image]').forEach(el=>el.addEventListener('click',()=>{showImage(Number(el.dataset.image));lightbox?.showModal()}));
+lightbox?.querySelector('.lightbox-close')?.addEventListener('click',()=>lightbox.close());
+lightbox?.querySelector('.lightbox-prev')?.addEventListener('click',()=>showImage(activeImage-1));
+lightbox?.querySelector('.lightbox-next')?.addEventListener('click',()=>showImage(activeImage+1));
+lightbox?.addEventListener('click',e=>{if(e.target===lightbox)lightbox.close()});
+window.addEventListener('keydown',e=>{if(!lightbox?.open)return;if(e.key==='ArrowLeft')showImage(activeImage-1);if(e.key==='ArrowRight')showImage(activeImage+1)});
+
+const form=document.querySelector<HTMLFormElement>('.brief-form');
+form?.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const subject=encodeURIComponent(`Studio enquiry — ${String(data.get('service'))}`);const body=encodeURIComponent(`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nLooking for: ${data.get('service')}\nStarting package: ${data.get('package')||'Not selected'}\n\n${data.get('message')}`);window.location.href=`mailto:${studioEmail}?subject=${subject}&body=${body}`;form.querySelector<HTMLElement>('.form-success')!.hidden=false;});
+
+const select=document.querySelector<HTMLSelectElement>('[name="service"]');
+if(path==='/order'&&select&&new URLSearchParams(location.search).has('package'))select.value='Website design';
